@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://arham2004m.github.io/sitemap.xml

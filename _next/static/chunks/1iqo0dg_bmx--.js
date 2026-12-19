@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,4123,a=>{a.q("/evoc-consultancies/_next/static/media/evoc-wordmark-clear.2q9a5d1cb445c.png")},67968,a=>{a.v(b=>Promise.all(["static/chunks/2nxu81h1kjuhv.js"].map(b=>a.l(b))).then(()=>b(92599)))}]);
