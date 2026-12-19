@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:preview": "node --env-file=.env.preview node_modules/next/dist/bin/next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test lib/lead.test.ts"

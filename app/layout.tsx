@@ -8,11 +8,13 @@ const heading = Chakra_Petch({ subsets: ['latin'], weight: '700', variable: '--f
 const body = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(new URL(site.url).origin),
   title: `${site.title} | ${site.name}`,
   description: site.description,
-  alternates: { canonical: '/' },
-  openGraph: { title: site.title, description: site.description, siteName: site.name, locale: 'en_IN', type: 'website', url: '/' },
+  alternates: { canonical: site.url },
+  openGraph: { title: site.title, description: site.description, siteName: site.name, locale: 'en_IN', type: 'website', url: site.url },
+  // The test preview must stay out of search results.
+  robots: process.env.PREVIEW_BASE_PATH ? { index: false, follow: false } : undefined,
   twitter: { card: 'summary_large_image' },
 };
 

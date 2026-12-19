@@ -34,6 +34,11 @@ Until then, the form validates input and tells visitors the enquiry was not sent
 The receiving server must validate the data again and limit repeated requests.
 To add a field, update `Lead` in `lib/lead.ts` and `fields` in `components/ContactForm.tsx`.
 
+## Test preview on GitHub Pages
+
+`npm run build:preview` writes a static copy to `out/`, which is published from the `gh-pages` branch.
+It is hidden from search engines and serves full-size images, so judge speed on the normal build.
+
 ## Layout
 
 | Folder | Holds |
