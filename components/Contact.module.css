@@ -1,0 +1,11 @@
+.section { background: var(--color-primary); color: var(--color-bg); }
+.layout { display: grid; gap: 2.5rem; }
+.copy { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+.copy h2 { max-width: 9ch; font-size: clamp(2.75rem, 1.5rem + 5vw, 5.75rem); line-height: .95; }
+.intro { max-width: 26rem; margin-top: 1.25rem; font-size: 1.125rem; font-weight: 500; }
+.details { margin-top: 1.5rem; font-size: 1.25rem; font-weight: 600; overflow-wrap: anywhere; }
+.details a { display: inline-block; padding: .35rem 0; }
+.person { display: flex; align-items: center; gap: .9rem; line-height: 1.35; }
+.avatar { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--color-bg); color: var(--color-primary); font: 700 1.5rem var(--font-heading); }
+
+@media (min-width: 60rem) { .layout { grid-template-columns: 1fr 1.1fr; gap: 4rem; } }

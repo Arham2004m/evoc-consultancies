@@ -1,0 +1,27 @@
+.section { background: var(--color-surface); }
+.layout { display: grid; gap: 3rem; align-items: center; }
+.section .heading { font-size: clamp(2.1rem, 1.35rem + 3vw, 3.75rem); }
+.text { max-width: 34rem; margin-top: 1.25rem; color: var(--color-muted); font-size: 1.0625rem; }
+
+/* "Your gym" in the middle, the places locals find it around it. */
+.map { position: relative; isolation: isolate; display: grid; justify-items: center; gap: 2.75rem; overflow: hidden; padding: 3.5rem 1rem 1rem; border-radius: var(--radius-lg); background: var(--color-bg); }
+.centre { position: relative; display: grid; place-items: center; width: 9.5rem; height: 9.5rem; border-radius: 50%; background: var(--color-primary); color: var(--color-bg); font: 700 1.6rem/1 var(--font-heading); text-align: center; }
+/* Rings: spread shadows, so they stay centred at any size. */
+.centre::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 50%; box-shadow: 0 0 0 1.75rem #d5ff4026, 0 0 0 3.75rem #d5ff4017, 0 0 0 6.25rem #d5ff400d, 0 0 0 9.25rem #d5ff4008; }
+.channels { display: grid; grid-template-columns: 1fr 1fr; gap: .625rem; width: 100%; }
+.channels li { padding: 1rem; border-radius: var(--radius); background: var(--color-surface); border: 1px solid var(--line); line-height: 1.4; }
+.channels strong { display: block; font: 700 1.1rem/1.2 var(--font-heading); }
+.channels span { display: block; margin-top: .4rem; color: var(--color-muted); font-size: .9rem; }
+
+/* Wide enough for the channels to sit around the centre. */
+@media (min-width: 36rem) {
+  .map { grid-template: '. search .' auto 'social centre ads' 1fr '. maps .' auto / 1fr auto 1fr; align-items: center; gap: 1.75rem 1.25rem; min-height: 36rem; padding: 1.5rem; }
+  .channels { display: contents; }
+  .channels li { width: 100%; max-width: 13rem; }
+  .channels li:nth-child(1) { grid-area: search; }
+  .channels li:nth-child(2) { grid-area: social; justify-self: end; }
+  .channels li:nth-child(3) { grid-area: ads; }
+  .channels li:nth-child(4) { grid-area: maps; }
+  .centre { grid-area: centre; justify-self: center; }
+}
+@media (min-width: 64rem) { .layout { grid-template-columns: 1fr 1.1fr; gap: 4rem; } }

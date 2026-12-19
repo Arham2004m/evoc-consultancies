@@ -1,0 +1,19 @@
+.section { background: var(--color-surface); }
+.layout { display: grid; }
+.layout > * { min-width: 0; }
+.list { border-top: 1px solid var(--line); }
+.item { border-bottom: 1px solid var(--line); }
+.item summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.4rem 0; font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; transition: color .15s; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary:hover, .item[open] summary { color: var(--color-primary); }
+/* Plus sign drawn from two bars; it turns into a minus when open. */
+.item summary::after { content: ''; flex: none; width: 1.1rem; height: 1.1rem; background: linear-gradient(var(--color-primary) 0 0) center / 100% 3px no-repeat, linear-gradient(var(--color-primary) 0 0) center / 3px 100% no-repeat; transition: background-size .2s; }
+.item[open] summary::after { background-size: 100% 3px, 3px 0; }
+.item p { max-width: 40rem; padding: 0 2.5rem 1.6rem 0; color: var(--color-muted); }
+
+@supports (interpolate-size: allow-keywords) {
+  .item { interpolate-size: allow-keywords; }
+  .item::details-content { height: 0; overflow: clip; transition: height .25s ease, content-visibility .25s allow-discrete; }
+  .item[open]::details-content { height: auto; }
+}
+@media (min-width: 60rem) { .layout { grid-template-columns: 5fr 7fr; gap: 3rem; align-items: start; } }

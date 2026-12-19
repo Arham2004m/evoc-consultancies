@@ -1,0 +1,8 @@
+.footer { padding-block: clamp(4rem, 8vw, 7rem) max(2rem, env(safe-area-inset-bottom)); }
+.tagline { font: 700 clamp(2.75rem, 10.5vw, 9.5rem)/.95 var(--font-heading); letter-spacing: -.02em; text-transform: uppercase; }
+.tagline span { display: block; }
+.tagline span:last-child { color: var(--color-primary); }
+.base { display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: space-between; gap: .5rem 2rem; margin-top: clamp(2.5rem, 6vw, 5rem); padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--color-muted); font-size: .95rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 4vw, 1.75rem); }
+.links a { padding: .6rem 0; text-decoration: none; }
+.links a:hover { color: var(--color-primary); }

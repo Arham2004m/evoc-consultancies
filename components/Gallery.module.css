@@ -1,0 +1,16 @@
+.results { background: var(--color-surface); }
+.grid { --gap: .625rem; display: flex; flex-wrap: wrap; gap: var(--gap); }
+/* Two per row: one gap is shared out between the pair. The .1px absorbs rounding. */
+.grid li { order: var(--order); width: calc((100% - var(--gap)) * var(--narrow) - .1px); }
+.grid .next { width: 100%; }
+.photo { width: 100%; height: auto; border-radius: 10px; background: var(--color-bg); }
+.tile { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; height: 100%; padding: clamp(1.25rem, 2.5vw, 2.25rem); border-radius: 10px; background: var(--color-primary); color: var(--color-bg); text-decoration: none; transition: background-color .15s; }
+.tile strong { max-width: 6ch; font: 700 clamp(2.5rem, 5.6vw, 5rem)/.95 var(--font-heading); text-transform: uppercase; }
+.tile span { font-size: 1.125rem; font-weight: 600; line-height: 1.4; text-decoration: underline; text-underline-offset: 4px; }
+.tile:hover { background: var(--color-text); }
+
+@media (min-width: 48rem) {
+  .grid { --gap: clamp(.75rem, 1.3vw, 1.125rem); }
+  .grid li, .grid .next { order: 0; width: calc((100% - 2 * var(--gap)) * var(--wide) - .1px); }
+  .photo, .tile { border-radius: var(--radius); }
+}

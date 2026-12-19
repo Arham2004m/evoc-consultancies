@@ -1,0 +1,9 @@
+.section { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(34rem, 60vw, 46rem); padding-block: var(--section-space); text-align: center; }
+/* Fades into the sections above and below, like the hero photo. */
+.section::after { content: ''; position: absolute; inset: -1px 0; z-index: -1; background: linear-gradient(var(--color-surface) 1%, #0F100E99 30%, #0F100E99 65%, var(--color-surface) 98%); }
+.section .background { object-fit: cover; z-index: -2; }
+.section .content { margin-block: 0; }
+.mark { display: block; height: 3.5rem; color: var(--color-primary); font: 700 8rem/1 var(--font-heading); }
+.content blockquote { max-width: 17ch; margin: 1.25rem auto 2.5rem; font: 700 clamp(2.25rem, 1.35rem + 3.9vw, 4.75rem)/1.02 var(--font-heading); letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; }
+.content figcaption { display: inline-flex; align-items: center; gap: 1rem; text-align: left; line-height: 1.4; }
+.avatar { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--color-primary); color: var(--color-bg); font: 700 1.6rem var(--font-heading); }

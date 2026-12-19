@@ -1,0 +1,74 @@
+:root {
+  --color-bg: #0F100E;
+  --color-surface: #161715;
+  --color-primary: #D5FF40;
+  --color-muted: #C0C2B8;
+  --color-text: #FFFFFF;
+
+  --font-heading: var(--font-chakra), 'Chakra Petch', sans-serif;
+  --font-body: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+
+  /* Lines and secondary surfaces, all derived from the brand colours above. */
+  --line: #ffffff24;
+  --line-strong: #8a8c82;
+
+  --gutter: clamp(1.125rem, 5vw, 3rem);
+  --section-space: clamp(4.5rem, 9vw, 8rem);
+  --head-space: clamp(2rem, 4vw, 3.5rem);
+  --radius: 14px;
+  --radius-lg: clamp(16px, 2vw, 24px);
+  /* Glass header: its height, and the space the hero leaves for it. */
+  --header-height: 4.25rem;
+  --header-space: 5.25rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.25rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; -webkit-font-smoothing: antialiased; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: 1rem; line-height: 1.65; }
+h1, h2, h3 { margin: 0; font-family: var(--font-heading); font-weight: 700; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(2.25rem, 1.35rem + 3.9vw, 4.75rem); line-height: 1; letter-spacing: -.01em; text-transform: uppercase; }
+h3 { font-size: clamp(1.45rem, 1.2rem + 1.1vw, 2.1rem); text-transform: uppercase; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+.on-light :focus-visible { outline-color: var(--color-bg); }
+
+.wrap { width: min(100% - 2 * var(--gutter), 78rem); margin-inline: auto; }
+.section { padding-block: var(--section-space); }
+/* Content sections share one heading: title on the left, short intro on the right when there is room. */
+.section-head { display: grid; gap: 1rem; margin-bottom: var(--head-space); }
+.section-head p { max-width: 28rem; color: var(--color-muted); font-size: 1.125rem; }
+@media (min-width: 48rem) { .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; } }
+
+/* Marks invented test content. Shown while `sample` is true in content/site.ts. */
+.section-head .sample { margin-top: .5rem; color: var(--color-primary); font-size: .95rem; font-weight: 600; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.65rem 1.5rem;
+  border: 2px solid transparent; border-radius: 999px; background: var(--color-primary); color: var(--color-bg);
+  font: 600 1rem/1.2 var(--font-body); text-align: center; text-decoration: none; cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.button:hover { background: var(--color-text); }
+.button:active { transform: scale(.98); }
+.button:disabled { cursor: wait; opacity: .65; }
+
+.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 100; padding: .6rem 1rem; background: var(--color-primary); color: var(--color-bg); border-radius: 8px; }
+.skip-link:focus { top: .75rem; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+html.lenis { scroll-behavior: auto !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Sections below the hero are laid out when needed, not all at once during loading.
+   DeferredSections finishes them as soon as the visitor does anything. */
+html:not([data-full]) main > section:nth-of-type(n + 2) { content-visibility: auto; contain-intrinsic-size: auto 60rem; }
+
+::selection { background: var(--color-primary); color: var(--color-bg); }

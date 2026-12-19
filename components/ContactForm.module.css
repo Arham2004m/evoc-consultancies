@@ -1,0 +1,15 @@
+.form { display: grid; gap: 1.1rem; min-width: 0; padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: var(--radius-lg); background: var(--color-bg); color: var(--color-text); }
+.form > div { min-width: 0; }
+.form label { display: block; margin-bottom: .4rem; font-size: .95rem; font-weight: 600; }
+.form input, .form textarea { display: block; width: 100%; min-height: 3.25rem; padding: .75rem .9rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--color-surface); color: var(--color-text); color-scheme: dark; font: 400 1rem/1.5 var(--font-body); }
+.form :is(input, textarea, button):focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.form textarea { resize: vertical; }
+.form [aria-invalid='true'] { border-color: #FF9C8A; box-shadow: inset 0 0 0 1px #FF9C8A; }
+.error { margin-top: .35rem; color: #FF9C8A; font-size: .9rem; font-weight: 500; }
+.form .trap { position: absolute; left: -9999px; width: 1px; min-height: 0; }
+.status:not(:empty) { margin-top: .9rem; font-weight: 600; }
+.wide button { width: 100%; min-height: 3.5rem; }
+@media (min-width: 36rem) {
+  .form { grid-template-columns: 1fr 1fr; align-content: start; }
+  .form .wide { grid-column: 1 / -1; }
+}

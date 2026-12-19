@@ -1,0 +1,9 @@
+/* Closes the results section, so it shares its background. */
+.outer { padding-bottom: var(--section-space); background: var(--color-surface); }
+.banner { display: grid; gap: 2rem; padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+.rating { display: flex; align-items: center; gap: 1.25rem; }
+.rating strong { color: var(--color-primary); font: 700 clamp(5rem, 11vw, 9rem)/.8 var(--font-heading); letter-spacing: -.03em; }
+.rating span, .trusted span { color: var(--color-muted); font-weight: 500; line-height: 1.5; }
+.trusted strong { display: block; max-width: 20ch; margin-top: .35rem; font: 700 clamp(1.6rem, 3.2vw, 2.6rem)/1.15 var(--font-heading); text-wrap: balance; }
+
+@media (min-width: 52rem) { .banner { grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; } }
