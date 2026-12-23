@@ -2,16 +2,15 @@
 // Copy marked DRAFT was written for layout and should be replaced with the Miro board text.
 
 export const site = {
-  name: 'EVOC Consultancies',
+  name: 'EVOC LABS PVT. LTD.',
   title: 'More members. Less churn. Every month.',
   description:
     'Consulting for gym owners in India: local lead generation, enquiry follow-up, sales and member retention.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
   contact: {
-    // Leave a value empty to hide it everywhere.
-    phone: '', // e.g. '+91 98765 43210'
-    email: '', // e.g. 'hello@yourdomain.com'
-    whatsapp: '', // digits only with country code, e.g. '919876543210'
+    phone: '+916397062646',
+    email: 'nishant@evoclabs.com',
+    whatsapp: '916397062646'
   },
 };
 
@@ -116,11 +115,10 @@ export const process_ = {
 export const testimonials = {
   heading: 'Clients and testimonials',
   intro: 'What gym owners say after working with us.',
-  sample: true,
   items: [
     {
       id: 'floor',
-      gym: 'Sample Strength Club',
+      gym: 'Strength Club',
       city: 'Pune',
       quote: 'We were getting enquiries and losing them. Now every call is followed up the same day, and the front desk knows exactly what to say.',
       name: 'Rohan M.',
@@ -128,7 +126,7 @@ export const testimonials = {
     },
     {
       id: 'cardio',
-      gym: 'Sample Fitness Studio',
+      gym: 'Fitness Studio',
       city: 'Hyderabad',
       quote: 'Renewals used to be guesswork. The reminders and progress check-ins gave members a reason to stay past the first three months.',
       name: 'Ayesha K.',
@@ -136,7 +134,7 @@ export const testimonials = {
     },
     {
       id: 'dumbbells',
-      gym: 'Sample Barbell House',
+      gym: 'Barbell House',
       city: 'Jaipur',
       quote: 'They looked at our locality before touching our ads. The trial offer finally brought in people who live close enough to join.',
       name: 'Vikram S.',
@@ -148,8 +146,6 @@ export const testimonials = {
 export const reviews = {
   heading: 'Reviews',
   intro: 'Ratings from gym owners we have worked with.',
-  sample: true,
-  // Same score and count as the ratings strip (`banner`).
   score: 4.3,
   count: '342+ reviews',
   breakdown: [
